@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Support Ticket Classifier</title>
+  <meta name="description" content="AI-powered support ticket classifier with PII redaction, injection detection, and structured output." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◎</span>
+        <h1>Support Ticket Classifier</h1>
+        <span class="badge">LangGraph + GPT-4o-mini</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ────────────────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- LEFT PANEL -->
+    <section class="panel panel-input" aria-label="Ticket Input">
+      <div class="panel-header">TICKET INPUT</div>
+
+      <!-- Quick fill chips -->
+      <div class="chip-group" role="group" aria-label="Sample tickets">
+        <button class="chip" id="chip-delivery" data-sample="delivery">📦 Delayed Delivery</button>
+        <button class="chip" id="chip-billing"  data-sample="billing">💳 Double Charged</button>
+        <button class="chip" id="chip-login"    data-sample="login">🔑 Login Broken</button>
+        <button class="chip" id="chip-inject"   data-sample="inject">⚠️ Injection Test</button>
+      </div>
+
+      <!-- Source selector + textarea -->
+      <div class="input-area">
+        <textarea
+          id="ticketInput"
+          class="ticket-textarea"
+          placeholder="Paste or type a support ticket here…"
+          rows="10"
+          aria-label="Ticket text"
+        ></textarea>
+      </div>
+
+      <!-- Footer bar -->
+      <div class="input-footer">
+        <select id="sourceSelect" class="source-select" aria-label="Ticket source">
+          <option value="web_form">Web Form</option>
+          <option value="email">Email</option>
+        </select>
+        <button id="classifyBtn" class="btn-classify" aria-label="Classify ticket">
+          <span class="btn-icon">⚡</span> Classify Ticket
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <section class="panel panel-result" aria-label="Classification Result">
+      <div class="panel-header">CLASSIFICATION RESULT</div>
+
+      <div id="resultArea" class="result-area result-placeholder">
+        <div class="placeholder-content">
+          <div class="placeholder-icon">🤖</div>
+          <p>Submit a ticket to see the AI classification result here.</p>
+        </div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+        <div class="spinner"></div>
+        <p>Classifying ticket…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
